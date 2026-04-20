@@ -1,0 +1,2049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JEEL CONSTRUCTION | Building Excellence Since 2009 | Ahmedabad</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700;800&family=Barlow+Condensed:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  :root {
+    --orange: #E85D04;
+    --orange-dark: #C44D02;
+    --orange-light: #FF7B26;
+    --yellow: #F4A020;
+    --black: #0A0A0A;
+    --dark: #111111;
+    --dark2: #1A1A1A;
+    --dark3: #222222;
+    --steel: #2C2C2C;
+    --gray: #888888;
+    --light-gray: #CCCCCC;
+    --white: #FFFFFF;
+    --off-white: #F5F0EB;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ─── CONSTRUCTION LINE OVERLAY ─── */
+  body::before {
+    content:'';
+    position:fixed; top:0; left:0; width:100%; height:100%;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(232,93,4,0.04) 60px),
+      repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(232,93,4,0.04) 60px);
+    pointer-events:none; z-index:0;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width:6px; }
+  ::-webkit-scrollbar-track { background:var(--black); }
+  ::-webkit-scrollbar-thumb { background:var(--orange); border-radius:3px; }
+
+  /* ─── NAV ─── */
+  nav {
+    position:fixed; top:0; width:100%; z-index:1000;
+    background:rgba(10,10,10,0.95); backdrop-filter:blur(20px);
+    border-bottom:2px solid var(--orange);
+    padding:0 40px;
+    display:flex; align-items:center; justify-content:space-between;
+    height:72px;
+    transition:all .3s;
+  }
+
+  .nav-logo {
+    display:flex; align-items:center; gap:14px; text-decoration:none;
+  }
+
+  .logo-icon {
+    width:48px; height:48px;
+    background: linear-gradient(135deg, var(--orange), var(--yellow));
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Bebas Neue', sans-serif;
+    font-size:18px; color:var(--black); letter-spacing:1px;
+    position:relative; flex-shrink:0;
+  }
+
+  .logo-icon::after {
+    content:''; position:absolute;
+    width:38px; height:38px;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    border:2px solid rgba(255,255,255,0.3);
+  }
+
+  .logo-text { line-height:1; }
+  .logo-name {
+    font-family:'Bebas Neue', sans-serif;
+    font-size:26px; letter-spacing:3px; color:var(--white);
+    display:block;
+  }
+  .logo-sub {
+    font-size:9px; letter-spacing:4px; color:var(--orange);
+    text-transform:uppercase; display:block; margin-top:-2px;
+  }
+
+  .nav-links {
+    display:flex; align-items:center; gap:6px; list-style:none;
+  }
+  .nav-links a {
+    text-decoration:none; color:var(--light-gray);
+    font-family:'Barlow Condensed', sans-serif;
+    font-size:13px; letter-spacing:2px; text-transform:uppercase;
+    padding:8px 14px; border-radius:2px;
+    transition:all .2s; position:relative;
+  }
+  .nav-links a::after {
+    content:''; position:absolute; bottom:4px; left:50%; transform:translateX(-50%);
+    width:0; height:2px; background:var(--orange); transition:.3s;
+  }
+  .nav-links a:hover { color:var(--orange); }
+  .nav-links a:hover::after { width:60%; }
+
+  .nav-cta {
+    background:var(--orange) !important; color:var(--black) !important;
+    font-weight:700 !important; padding:10px 20px !important;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%) !important;
+  }
+  .nav-cta:hover { background:var(--orange-light) !important; }
+  .nav-cta::after { display:none !important; }
+
+  .menu-btn {
+    display:none; background:none; border:none;
+    color:var(--white); font-size:24px; cursor:pointer;
+  }
+
+  /* ─── HERO ─── */
+  #home {
+    height:100vh; min-height:700px;
+    position:relative; overflow:hidden;
+    display:flex; align-items:center;
+  }
+
+  .hero-slides { position:absolute; inset:0; }
+  .hero-slide {
+    position:absolute; inset:0;
+    background-size:cover; background-position:center;
+    opacity:0; transition:opacity 1.5s ease;
+  }
+  .hero-slide.active { opacity:1; }
+  .hero-slide::after {
+    content:''; position:absolute; inset:0;
+    background: linear-gradient(105deg, rgba(10,10,10,0.88) 45%, rgba(232,93,4,0.15) 100%);
+  }
+
+  /* Construction blueprint overlay */
+  .hero-blueprint {
+    position:absolute; inset:0; z-index:1; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(232,93,4,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(232,93,4,0.08) 1px, transparent 1px);
+    background-size:40px 40px;
+    mask-image: linear-gradient(to right, transparent 40%, black 100%);
+  }
+
+  /* Diagonal stripes accent */
+  .hero-stripes {
+    position:absolute; right:0; top:0; width:40%; height:100%;
+    background: repeating-linear-gradient(
+      -45deg, transparent, transparent 10px,
+      rgba(232,93,4,0.05) 10px, rgba(232,93,4,0.05) 11px
+    );
+    z-index:1; pointer-events:none;
+  }
+
+  .hero-content {
+    position:relative; z-index:2;
+    max-width:1400px; margin:0 auto; padding:0 60px;
+    padding-top:72px;
+  }
+
+  .hero-badge {
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(232,93,4,0.15); border:1px solid var(--orange);
+    padding:6px 16px; border-radius:2px; margin-bottom:24px;
+    font-size:11px; letter-spacing:4px; color:var(--orange); text-transform:uppercase;
+    font-family:'Barlow Condensed', sans-serif;
+    animation: fadeInUp .8s ease both;
+  }
+
+  .hero-badge::before {
+    content:''; width:6px; height:6px; background:var(--orange);
+    border-radius:50%; animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%,100%{opacity:1;transform:scale(1)}
+    50%{opacity:.5;transform:scale(1.5)}
+  }
+
+  .hero-title {
+    font-family:'Bebas Neue', sans-serif;
+    font-size:clamp(60px, 10vw, 130px);
+    line-height:.9;
+    margin-bottom:20px;
+    animation: fadeInUp .8s .2s ease both;
+  }
+
+  .hero-title .line1 { color:var(--white); display:block; }
+  .hero-title .line2 {
+    color:transparent;
+    -webkit-text-stroke: 2px var(--orange);
+    display:block; letter-spacing:4px;
+  }
+  .hero-title .line3 { color:var(--orange); display:block; }
+
+  .hero-desc {
+    font-size:16px; color:var(--light-gray); max-width:520px;
+    line-height:1.7; margin-bottom:36px;
+    font-weight:300;
+    animation: fadeInUp .8s .4s ease both;
+  }
+
+  .hero-btns {
+    display:flex; gap:16px; flex-wrap:wrap;
+    animation: fadeInUp .8s .6s ease both;
+  }
+
+  .btn-primary {
+    background:var(--orange); color:var(--black);
+    font-family:'Barlow Condensed', sans-serif;
+    font-size:14px; font-weight:700; letter-spacing:2px;
+    text-transform:uppercase; padding:16px 36px;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    text-decoration:none; transition:.3s; display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-primary:hover { background:var(--orange-light); transform:translateY(-2px); }
+
+  .btn-outline {
+    border:2px solid rgba(255,255,255,0.3); color:var(--white);
+    font-family:'Barlow Condensed', sans-serif;
+    font-size:14px; font-weight:600; letter-spacing:2px;
+    text-transform:uppercase; padding:14px 34px;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    text-decoration:none; transition:.3s; display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-outline:hover { border-color:var(--orange); color:var(--orange); }
+
+  .hero-stats {
+    position:absolute; bottom:60px; right:60px; z-index:2;
+    display:flex; gap:40px;
+    animation: fadeInUp .8s .8s ease both;
+  }
+
+  .stat-item { text-align:center; }
+  .stat-num {
+    font-family:'Bebas Neue', sans-serif;
+    font-size:52px; line-height:1; color:var(--orange);
+    display:block;
+  }
+  .stat-label {
+    font-size:11px; letter-spacing:3px; color:var(--gray);
+    text-transform:uppercase; font-family:'Barlow Condensed', sans-serif;
+  }
+
+  /* Scroll indicator */
+  .scroll-ind {
+    position:absolute; bottom:36px; left:60px; z-index:2;
+    display:flex; align-items:center; gap:12px;
+    color:var(--gray); font-size:11px; letter-spacing:3px;
+    text-transform:uppercase; font-family:'Barlow Condensed', sans-serif;
+  }
+  .scroll-line {
+    width:40px; height:1px; background:var(--orange);
+    position:relative; overflow:hidden;
+  }
+  .scroll-line::after {
+    content:''; position:absolute; left:-100%; top:0;
+    width:100%; height:100%; background:var(--white);
+    animation: slide 2s infinite;
+  }
+  @keyframes slide { to { left:200%; } }
+
+  /* ─── SECTION COMMONS ─── */
+  section { position:relative; z-index:1; }
+
+  .section-header { text-align:center; margin-bottom:64px; }
+
+  .section-tag {
+    font-family:'Barlow Condensed', sans-serif;
+    font-size:11px; letter-spacing:5px; color:var(--orange);
+    text-transform:uppercase; margin-bottom:12px;
+    display:flex; align-items:center; justify-content:center; gap:12px;
+  }
+  .section-tag::before, .section-tag::after {
+    content:''; flex:1; max-width:60px; height:1px; background:var(--orange);
+  }
+
+  .section-title {
+    font-family:'Bebas Neue', sans-serif;
+    font-size:clamp(40px, 6vw, 72px);
+    line-height:1; letter-spacing:2px;
+  }
+  .section-title span { color:var(--orange); }
+
+  .section-subtitle {
+    font-size:15px; color:var(--gray); max-width:600px;
+    margin:16px auto 0; line-height:1.7; font-weight:300;
+  }
+
+  /* ─── TICKER ─── */
+  .ticker {
+    background:var(--orange); padding:12px 0; overflow:hidden;
+    position:relative;
+  }
+  .ticker-track {
+    display:flex; gap:0; white-space:nowrap;
+    animation: ticker 25s linear infinite;
+  }
+  .ticker-item {
+    font-family:'Barlow Condensed', sans-serif;
+    font-size:13px; letter-spacing:3px; text-transform:uppercase;
+    color:var(--black); font-weight:700;
+    padding:0 40px; display:flex; align-items:center; gap:16px;
+    flex-shrink:0;
+  }
+  .ticker-item::after { content:'◆'; font-size:8px; }
+  @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* ─── ABOUT ─── */
+  #about {
+    padding:120px 60px;
+    max-width:1400px; margin:0 auto;
+  }
+
+  .about-grid {
+    display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center;
+  }
+
+  .about-visual { position:relative; }
+
+  .about-img-main {
+    width:100%; height:500px; object-fit:cover;
+    filter:brightness(.9) contrast(1.1) saturate(1.2);
+    border:1px solid var(--steel);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%);
+  }
+
+  .about-img-accent {
+    position:absolute; bottom:-30px; right:-30px;
+    width:200px; height:200px; object-fit:cover;
+    border:4px solid var(--orange);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+    z-index:2;
+  }
+
+  .about-badge {
+    position:absolute; top:30px; left:-20px;
+    background:var(--orange); padding:16px 20px;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+    z-index:2;
+  }
+  .about-badge-num {
+    font-family:'Bebas Neue', sans-serif;
+    font-size:42px; color:var(--black); line-height:1; display:block;
+  }
+  .about-badge-txt {
+    font-size:10px; letter-spacing:2px; color:var(--black);
+    text-transform:uppercase; font-weight:700;
+  }
+
+  /* Blueprint corner decoration */
+  .corner-decor {
+    position:absolute; bottom:0; left:0;
+    width:80px; height:80px; pointer-events:none;
+    border-bottom:2px solid var(--orange);
+    border-left:2px solid var(--orange);
+  }
+  .corner-decor2 {
+    position:absolute; top:0; right:0;
+    width:80px; height:80px; pointer-events:none;
+    border-top:2px solid var(--orange);
+    border-right:2px solid var(--orange);
+  }
+
+  .about-text h2 {
+    font-family:'Bebas Neue', sans-serif;
+    font-size:clamp(36px, 5vw, 56px); line-height:1;
+    margin-bottom:24px;
+  }
+  .about-text h2 span { color:var(--orange); }
+
+  .about-text p {
+    font-size:15px; color:var(--gray); line-height:1.8;
+    margin-bottom:16px; font-weight:300;
+  }
+
+  .about-features {
+    display:grid; grid-template-columns:1fr 1fr; gap:16px;
+    margin-top:32px;
+  }
+
+  .feat-item {
+    display:flex; align-items:flex-start; gap:12px;
+    padding:16px; background:var(--dark2);
+    border:1px solid var(--steel); border-left:3px solid var(--orange);
+    transition:.3s;
+  }
+  .feat-item:hover { background:var(--dark3); border-color:var(--orange); }
+  .feat-item i { color:var(--orange); font-size:18px; margin-top:2px; }
+  .feat-item-text { font-size:13px; font-weight:600; letter-spacing:1px; text-transform:uppercase; }
+  .feat-item-sub { font-size:12px; color:var(--gray); margin-top:2px; }
+
+  /* ─── SERVICES ─── */
+  #services {
+    padding:120px 60px;
+    background: linear-gradient(180deg, var(--dark) 0%, var(--black) 100%);
+  }
+
+  .services-inner { max-width:1400px; margin:0 auto; }
+
+  .services-grid {
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:2px;
+  }
+
+  .service-card {
+    background:var(--dark2);
+    padding:40px 32px;
+    position:relative; overflow:hidden;
+    cursor:pointer; transition:.4s;
+    border:1px solid var(--steel);
+  }
+
+  .service-card::before {
+    content:''; position:absolute; top:0; left:0;
+    width:100%; height:3px;
+    background: linear-gradient(90deg, var(--orange), var(--yellow));
+    transform:scaleX(0); transform-origin:left;
+    transition:.4s;
+  }
+
+  .service-card:hover { background:var(--dark3); transform:translateY(-4px); }
+  .service-card:hover::before { transform:scaleX(1); }
+
+  .service-num {
+    font-family:'Bebas Neue', sans-serif;
+    font-size:64px; color:rgba(232,93,4,0.1);
+    line-height:1; margin-bottom:8px;
+    transition:.3s;
+  }
+  .service-card:hover .service-num { color:rgba(232,93,4,0.25); }
+
+  .service-icon {
+    width:52px; height:52px;
+    background:rgba(232,93,4,0.1);
+    border:1px solid var(--orange);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:20px;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition:.3s;
+  }
+  .service-card:hover .service-icon { background:var(--orange); }
+  .service-icon i { color:var(--orange); font-size:20px; transition:.3s; }
+  .service-card:hover .service-icon i { color:var(--black); }
+
+  .service-title {
+    font-family:'Barlow Condensed', sans-serif;
+    font-size:20px; font-weight:700; letter-spacing:2px;
+    text-transform:uppercase; margin-bottom:12px;
+  }
+
+  .service-desc {
+    font-size:13px; color:var(--gray); line-height:1.7; font-weight:300;
+  }
+
+  .service-arrow {
+    position:absolute; bottom:24px; right:24px;
+    color:var(--orange); font-size:14px; opacity:0; transition:.3s;
+    transform:translateX(-10px);
+  }
+  .service-card:hover .service-arrow { opacity:1; transform:translateX(0); }
+
+  /* ─── PROJECTS ─── */
+  #projects {
+    padding:120px 60px;
+    max-width:1400px; margin:0 auto;
+  }
+
+  .projects-filter {
+    display:flex; gap:8px; justify-content:center; margin-bottom:48px; flex-wrap:wrap;
+  }
+
+  .filter-btn {
+    font-family:'Barlow Condensed', sans-serif;
+    font-size:12px; letter-spacing:2px; text-transform:uppercase;
+    padding:8px 20px; border:1px solid var(--steel); background:transparent;
+    color:var(--gray); cursor:pointer; transition:.3s;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+  }
+  .filter-btn:hover, .filter-btn.active {
+    border-color:var(--orange); color:var(--orange);
+    background:rgba(232,93,4,0.1);
+  }
+
+  .projects-grid {
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    grid-template-rows:auto auto;
+    gap:4px;
+  }
+
+  .project-card {
+    position:relative; overflow:hidden;
+    cursor:pointer; height:320px;
+  }
+  .project-card:nth-child(1) { grid-column:1/3; height:420px; }
+  .project-card:nth-child(4) { grid-column:2/4; height:380px; }
+
+  .project-card img {
+    width:100%; height:100%; object-fit:cover;
+    transition:transform .6s ease, filter .6s ease;
+    filter:brightness(.85) saturate(1.1);
+  }
+  .project-card:hover img { transform:scale(1.08); filter:brightness(.6) saturate(1.3); }
+
+  .project-overlay {
+    position:absolute; inset:0;
+    background: linear-gradient(0deg, rgba(10,10,10,.9) 30%, transparent 70%);
+    opacity:.7; transition:.4s;
+  }
+  .project-card:hover .project-overlay { opacity:1; }
+
+  .project-info {
+    position:absolute; bottom:0; left:0; right:0;
+    padding:28px;
+    transform:translateY(16px); transition:.4s;
+  }
+  .project-card:hover .project-info { transform:translateY(0); }
+
+  .project-cat {
+    font-family:'Barlow Condensed', sans-serif;
+    font-size:10px; letter-spacing:3px; color:var(--orange);
+    text-transform:uppercase; margin-bottom:6px;
+  }
+  .project-name {
+    font-family:'Barlow Condensed', sans-serif;
+    font-size:22px; font-weight:700; letter-spacing:1px;
+    text-transform:uppercase;
+  }
+  .project-detail {
+    font-size:12px; color:var(--light-gray);
+    margin-top:8px; opacity:0; transition:.4s .1s;
+    font-weight:300;
+  }
+  .project-card:hover .project-detail { opacity:1; }
+
+  .project-link {
+    display:inline-flex; align-items:center; gap:8px;
+    margin-top:12px; font-family:'Barlow Condensed', sans-serif;
+    font-size:11px; letter-spacing:2px; color:var(--orange);
+    text-transform:uppercase; opacity:0; transition:.4s .2s;
+    text-decoration:none;
+  }
+  .project-card:hover .project-link { opacity:1; }
+
+  /* ─── 3D MAP SECTION ─── */
+  #location {
+    padding:120px 60px;
+    background: var(--dark);
+  }
+
+  .location-inner { max-width:1400px; margin:0 auto; }
+  .location-grid { display:grid; grid-template-columns:1fr 1.4fr; gap:60px; align-items:start; }
+
+  .location-info h2 {
+    font-family:'Bebas Neue', sans-serif;
+    font-size:clamp(36px, 4vw, 52px); line-height:1; margin-bottom:24px;
+  }
+  .location-info h2 span { color:var(--orange); }
+
+  .location-info p {
+    font-size:14px; color:var(--gray); line-height:1.8; margin-bottom:32px; font-weight:300;
+  }
+
+  .contact-items { display:flex; flex-direction:column; gap:16px; }
+
+  .contact-item {
+    display:flex; align-items:center; gap:16px;
+    padding:16px 20px; background:var(--dark2);
+    border:1px solid var(--steel); border-left:3px solid var(--orange);
+    transition:.3s;
+  }
+  .contact-item:hover { border-color:var(--orange); background:var(--dark3); }
+  .contact-item i { color:var(--orange); font-size:18px; width:24px; text-align:center; }
+  .contact-item-label { font-size:10px; letter-spacing:2px; color:var(--gray); text-transform:uppercase; }
+  .contact-item-val { font-size:14px; font-weight:600; margin-top:2px; }
+
+  .map-container {
+    position:relative; overflow:hidden;
+    border:1px solid var(--steel);
+  }
+
+  .map-wrapper {
+    position:relative; height:480px;
+    background:var(--dark3);
+    overflow:hidden;
+  }
+
+  .map-wrapper iframe {
+    width:100%; height:100%; border:none;
+    filter:invert(0.9) hue-rotate(175deg) saturate(0.8) brightness(0.85);
+  }
+
+  /* 3D Camera viewer */
+  .streetview-btn {
+    position:absolute; top:16px; right:16px;
+    background:var(--orange); color:var(--black);
+    border:none; cursor:pointer;
+    font-family:'Barlow Condensed', sans-serif;
+    font-size:12px; letter-spacing:2px; font-weight:700;
+    text-transform:uppercase; padding:10px 20px;
+    display:flex; align-items:center; gap:8px;
+    z-index:10; transition:.3s;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+  }
+  .streetview-btn:hover { background:var(--orange-light); }
+
+  /* 3D Scene */
+  #scene-3d {
+    display:none;
+    position:absolute; inset:0;
+    background:var(--black);
+  }
+  #scene-3d.active { display:block; }
+
+  #canvas3d { width:100%; height:100%; display:block; }
+
+  .scene-controls {
+    position:absolute; bottom:16px; left:50%; transform:translateX(-50%);
+    display:flex; gap:8px; z-index:10;
+  }
+  .ctrl-btn {
+    width:40px; height:40px; background:rgba(0,0,0,.7);
+    border:1px solid var(--orange); color:var(--orange);
+    cursor:pointer; font-size:16px; display:flex;
+    align-items:center; justify-content:center; transition:.2s;
+  }
+  .ctrl-btn:hover { background:var(--orange); color:var(--black); }
+
+  .close-3d {
+    position:absolute; top:16px; left:16px; z-index:10;
+    background:rgba(0,0,0,.7); border:1px solid var(--orange);
+    color:var(--orange); cursor:pointer; padding:8px 16px;
+    font-family:'Barlow Condensed', sans-serif;
+    font-size:11px; letter-spacing:2px; text-transform:uppercase;
+  }
+
+  /* ─── GALLERY ─── */
+  #gallery {
+    padding:120px 60px;
+    max-width:1400px; margin:0 auto;
+  }
+
+  .gallery-masonry {
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    grid-auto-rows:200px;
+    gap:4px;
+  }
+
+  .gallery-item {
+    overflow:hidden; cursor:pointer;
+    position:relative;
+  }
+  .gallery-item:nth-child(1) { grid-row:span 2; }
+  .gallery-item:nth-child(3) { grid-row:span 2; }
+  .gallery-item:nth-child(5) { grid-column:span 2; }
+  .gallery-item:nth-child(8) { grid-row:span 2; }
+
+  .gallery-item img {
+    width:100%; height:100%; object-fit:cover;
+    transition:transform .6s ease, filter .4s;
+    filter:brightness(.85) saturate(1.1);
+  }
+  .gallery-item:hover img { transform:scale(1.1); filter:brightness(1) saturate(1.3); }
+
+  .gallery-hover {
+    position:absolute; inset:0;
+    background:rgba(232,93,4,0.3);
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; transition:.4s;
+  }
+  .gallery-item:hover .gallery-hover { opacity:1; }
+  .gallery-hover i { font-size:32px; color:var(--white); }
+
+  /* Lightbox */
+  .lightbox {
+    display:none; position:fixed; inset:0; z-index:9999;
+    background:rgba(0,0,0,.95); align-items:center; justify-content:center;
+  }
+  .lightbox.open { display:flex; }
+  .lightbox img {
+    max-width:90vw; max-height:90vh; object-fit:contain;
+    border:1px solid var(--orange);
+  }
+  .lb-close {
+    position:absolute; top:20px; right:30px;
+    color:var(--orange); font-size:40px; cursor:pointer;
+    background:none; border:none; line-height:1;
+  }
+
+  /* ─── TESTIMONIALS ─── */
+  #testimonials {
+    padding:120px 60px;
+    background: linear-gradient(180deg, var(--dark) 0%, var(--black) 100%);
+  }
+
+  .testimonials-inner { max-width:1200px; margin:0 auto; }
+
+  .testimonials-track {
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:24px;
+  }
+
+  .testimonial-card {
+    background:var(--dark2); padding:36px;
+    border:1px solid var(--steel);
+    position:relative; overflow:hidden;
+    transition:.3s;
+  }
+  .testimonial-card:hover { border-color:var(--orange); }
+
+  .testimonial-card::before {
+    content:'"'; font-family:'Bebas Neue', sans-serif;
+    font-size:120px; color:rgba(232,93,4,0.1);
+    position:absolute; top:-10px; right:20px; line-height:1;
+  }
+
+  .stars { color:var(--orange); margin-bottom:16px; letter-spacing:2px; font-size:14px; }
+
+  .testimonial-text {
+    font-size:14px; color:var(--light-gray); line-height:1.8;
+    font-weight:300; font-style:italic; margin-bottom:24px;
+  }
+
+  .testimonial-author { display:flex; align-items:center; gap:12px; }
+  .author-avatar {
+    width:44px; height:44px;
+    background: linear-gradient(135deg, var(--orange), var(--yellow));
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Bebas Neue', sans-serif; font-size:18px; color:var(--black);
+  }
+  .author-name { font-weight:700; font-size:14px; }
+  .author-loc { font-size:11px; color:var(--gray); letter-spacing:1px; }
+
+  /* ─── CTA BANNER ─── */
+  .cta-banner {
+    background: linear-gradient(105deg, var(--orange) 0%, var(--orange-dark) 50%, #8B1A00 100%);
+    padding:80px 60px;
+    position:relative; overflow:hidden;
+  }
+
+  .cta-banner::before {
+    content:''; position:absolute; inset:0;
+    background: repeating-linear-gradient(
+      -45deg, transparent, transparent 20px,
+      rgba(0,0,0,0.08) 20px, rgba(0,0,0,0.08) 21px
+    );
+  }
+
+  .cta-inner {
+    max-width:1200px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    position:relative; z-index:1; gap:40px; flex-wrap:wrap;
+  }
+
+  .cta-text h2 {
+    font-family:'Bebas Neue', sans-serif;
+    font-size:clamp(36px, 5vw, 60px); color:var(--black); line-height:1;
+  }
+  .cta-text p { color:rgba(0,0,0,0.7); font-size:15px; margin-top:8px; }
+
+  .btn-dark {
+    background:var(--black); color:var(--orange);
+    font-family:'Barlow Condensed', sans-serif;
+    font-size:14px; font-weight:700; letter-spacing:2px;
+    text-transform:uppercase; padding:16px 40px;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    text-decoration:none; transition:.3s; display:inline-flex; align-items:center; gap:8px;
+    border:2px solid var(--black); white-space:nowrap;
+  }
+  .btn-dark:hover { background:transparent; color:var(--black); border-color:var(--black); }
+
+  /* ─── WHY US ─── */
+  #why-us {
+    padding:120px 60px;
+    max-width:1400px; margin:0 auto;
+  }
+
+  .why-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:2px; }
+
+  .why-card {
+    background:var(--dark2); padding:40px 28px;
+    border:1px solid var(--steel); text-align:center;
+    position:relative; overflow:hidden; transition:.4s;
+  }
+  .why-card:hover { background:var(--dark3); border-color:var(--orange); transform:translateY(-8px); }
+
+  .why-card::before {
+    content:''; position:absolute; bottom:0; left:0;
+    width:100%; height:3px;
+    background: linear-gradient(90deg, var(--orange), transparent);
+    transform:scaleX(0); transform-origin:left; transition:.4s;
+  }
+  .why-card:hover::before { transform:scaleX(1); }
+
+  .why-icon {
+    width:64px; height:64px; margin:0 auto 20px;
+    background:rgba(232,93,4,0.1); border:1px solid var(--orange);
+    display:flex; align-items:center; justify-content:center;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    transition:.3s;
+  }
+  .why-card:hover .why-icon { background:var(--orange); }
+  .why-icon i { font-size:26px; color:var(--orange); transition:.3s; }
+  .why-card:hover .why-icon i { color:var(--black); }
+
+  .why-title {
+    font-family:'Barlow Condensed', sans-serif;
+    font-size:18px; font-weight:700; letter-spacing:2px;
+    text-transform:uppercase; margin-bottom:12px;
+  }
+  .why-desc { font-size:13px; color:var(--gray); line-height:1.7; font-weight:300; }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    padding:120px 60px;
+    background: var(--dark);
+  }
+
+  .contact-inner { max-width:1200px; margin:0 auto; }
+  .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start; }
+
+  .contact-form-wrap h3 {
+    font-family:'Bebas Neue', sans-serif;
+    font-size:36px; margin-bottom:32px;
+  }
+  .contact-form-wrap h3 span { color:var(--orange); }
+
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+
+  .form-group { margin-bottom:16px; }
+  .form-group label {
+    display:block; font-size:10px; letter-spacing:3px;
+    text-transform:uppercase; color:var(--gray); margin-bottom:8px;
+    font-family:'Barlow Condensed', sans-serif;
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    width:100%; background:var(--dark2); border:1px solid var(--steel);
+    color:var(--white); padding:14px 16px;
+    font-family:'Barlow', sans-serif; font-size:14px;
+    outline:none; transition:.3s;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color:var(--orange);
+  }
+  .form-group select option { background:var(--dark2); }
+  .form-group textarea { height:120px; resize:vertical; }
+
+  .submit-btn {
+    width:100%; background:var(--orange); color:var(--black);
+    border:none; cursor:pointer; padding:16px;
+    font-family:'Barlow Condensed', sans-serif;
+    font-size:14px; font-weight:700; letter-spacing:3px;
+    text-transform:uppercase; transition:.3s;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    display:flex; align-items:center; justify-content:center; gap:8px;
+  }
+  .submit-btn:hover { background:var(--orange-light); }
+
+  .contact-side { }
+
+  .contact-card {
+    background:var(--dark2); padding:36px;
+    border:1px solid var(--steel); margin-bottom:24px;
+  }
+
+  .contact-card h4 {
+    font-family:'Bebas Neue', sans-serif;
+    font-size:24px; letter-spacing:2px; margin-bottom:20px;
+    color:var(--orange);
+  }
+
+  .working-hours { display:flex; flex-direction:column; gap:10px; }
+  .wh-row { display:flex; justify-content:space-between; align-items:center; }
+  .wh-row .day { font-size:13px; color:var(--gray); }
+  .wh-row .time { font-size:13px; font-weight:600; }
+  .wh-divider { height:1px; background:var(--steel); }
+
+  .social-links { display:flex; gap:12px; margin-top:20px; }
+  .social-link {
+    width:44px; height:44px;
+    background:var(--dark3); border:1px solid var(--steel);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--gray); font-size:18px; text-decoration:none;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+    transition:.3s;
+  }
+  .social-link:hover { background:var(--orange); color:var(--black); border-color:var(--orange); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background:var(--dark2);
+    border-top:1px solid var(--steel);
+  }
+
+  .footer-main {
+    max-width:1400px; margin:0 auto;
+    padding:80px 60px 40px;
+    display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:48px;
+  }
+
+  .footer-brand .logo-name { font-size:32px; }
+  .footer-brand p {
+    font-size:13px; color:var(--gray); margin-top:16px; line-height:1.8; font-weight:300;
+  }
+
+  .footer-col h4 {
+    font-family:'Barlow Condensed', sans-serif;
+    font-size:12px; letter-spacing:4px; text-transform:uppercase;
+    color:var(--orange); margin-bottom:20px;
+  }
+  .footer-col ul { list-style:none; }
+  .footer-col ul li { margin-bottom:10px; }
+  .footer-col ul li a {
+    font-size:13px; color:var(--gray); text-decoration:none;
+    transition:.2s; display:flex; align-items:center; gap:8px;
+  }
+  .footer-col ul li a::before { content:'›'; color:var(--orange); }
+  .footer-col ul li a:hover { color:var(--orange); }
+
+  .footer-bottom {
+    border-top:1px solid var(--steel);
+    padding:24px 60px;
+    display:flex; justify-content:space-between; align-items:center;
+    max-width:1400px; margin:0 auto;
+    font-size:12px; color:var(--gray);
+    flex-wrap:wrap; gap:16px;
+  }
+  .footer-bottom a { color:var(--orange); text-decoration:none; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeInUp {
+    from { opacity:0; transform:translateY(30px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+
+  .fade-in {
+    opacity:0; transform:translateY(40px);
+    transition:opacity .8s ease, transform .8s ease;
+  }
+  .fade-in.visible { opacity:1; transform:translateY(0); }
+
+  /* ─── FLOATING CALL BUTTON ─── */
+  .float-call {
+    position:fixed; bottom:30px; right:30px; z-index:999;
+    background:var(--orange); color:var(--black);
+    width:60px; height:60px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:24px; text-decoration:none; box-shadow:0 4px 20px rgba(232,93,4,.5);
+    animation: floatPulse 3s infinite;
+    transition:.3s;
+  }
+  .float-call:hover { background:var(--orange-light); transform:scale(1.1); }
+  @keyframes floatPulse {
+    0%,100%{box-shadow:0 4px 20px rgba(232,93,4,.5)}
+    50%{box-shadow:0 4px 40px rgba(232,93,4,.8)}
+  }
+
+  /* ─── MOBILE MENU ─── */
+  .mobile-menu {
+    display:none; position:fixed; inset:0; z-index:999;
+    background:var(--black); flex-direction:column;
+    align-items:center; justify-content:center; gap:24px;
+  }
+  .mobile-menu.open { display:flex; }
+  .mobile-menu a {
+    font-family:'Bebas Neue', sans-serif;
+    font-size:36px; letter-spacing:4px; color:var(--white);
+    text-decoration:none; transition:.2s;
+  }
+  .mobile-menu a:hover { color:var(--orange); }
+  .mobile-close {
+    position:absolute; top:24px; right:24px;
+    background:none; border:none; color:var(--white); font-size:32px; cursor:pointer;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media(max-width:1024px){
+    .services-grid { grid-template-columns:repeat(2,1fr); }
+    .projects-grid { grid-template-columns:1fr 1fr; }
+    .project-card:nth-child(1), .project-card:nth-child(4) { grid-column:auto; height:320px; }
+    .gallery-masonry { grid-template-columns:repeat(2,1fr); }
+    .gallery-item:nth-child(1),.gallery-item:nth-child(3),.gallery-item:nth-child(5),.gallery-item:nth-child(8) { grid-column:auto; grid-row:auto; }
+    .footer-main { grid-template-columns:1fr 1fr; }
+    .why-grid { grid-template-columns:repeat(2,1fr); }
+    .testimonials-track { grid-template-columns:1fr 1fr; }
+  }
+
+  @media(max-width:768px){
+    nav { padding:0 20px; }
+    .nav-links { display:none; }
+    .menu-btn { display:block; }
+    #home, #about, #services, #projects, #gallery, #why-us, #testimonials, #contact, #location {
+      padding: 80px 20px;
+    }
+    .about-grid, .location-grid, .contact-grid { grid-template-columns:1fr; }
+    .hero-content { padding:0 20px; padding-top:72px; }
+    .hero-stats { position:static; margin-top:40px; flex-wrap:wrap; justify-content:flex-start; gap:24px; }
+    .scroll-ind { display:none; }
+    .services-grid { grid-template-columns:1fr; }
+    .projects-grid { grid-template-columns:1fr; }
+    .gallery-masonry { grid-template-columns:1fr 1fr; }
+    .why-grid { grid-template-columns:1fr; }
+    .testimonials-track { grid-template-columns:1fr; }
+    .footer-main { grid-template-columns:1fr; padding:60px 20px 30px; }
+    .footer-bottom { padding:20px; flex-direction:column; text-align:center; }
+    .form-row { grid-template-columns:1fr; }
+    .cta-inner { flex-direction:column; text-align:center; }
+    .about-features { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">
+    <div class="logo-icon">JC</div>
+    <div class="logo-text">
+      <span class="logo-name">JEEL</span>
+      <span class="logo-sub">CONSTRUCTION</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#why-us">Why Us</a></li>
+    <li><a href="#location">Location</a></li>
+    <li><a href="#contact" class="nav-cta">Get Quote</a></li>
+  </ul>
+  <button class="menu-btn" onclick="document.querySelector('.mobile-menu').classList.add('open')">
+    <i class="fas fa-bars"></i>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu">
+  <button class="mobile-close" onclick="this.parentElement.classList.remove('open')">✕</button>
+  <a href="#home" onclick="this.closest('.mobile-menu').classList.remove('open')">Home</a>
+  <a href="#about" onclick="this.closest('.mobile-menu').classList.remove('open')">About</a>
+  <a href="#services" onclick="this.closest('.mobile-menu').classList.remove('open')">Services</a>
+  <a href="#projects" onclick="this.closest('.mobile-menu').classList.remove('open')">Projects</a>
+  <a href="#gallery" onclick="this.closest('.mobile-menu').classList.remove('open')">Gallery</a>
+  <a href="#why-us" onclick="this.closest('.mobile-menu').classList.remove('open')">Why Us</a>
+  <a href="#location" onclick="this.closest('.mobile-menu').classList.remove('open')">Location</a>
+  <a href="#contact" onclick="this.closest('.mobile-menu').classList.remove('open')">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-slides" id="heroSlides">
+    <div class="hero-slide active" style="background-image:url('https://lh3.googleusercontent.com/p/AF1QipM4_-9J4DGn1EqwPH0BMYGxn22KiowjKA_GGgMD=s1360-w1360-h1020-rw')"></div>
+    <div class="hero-slide" style="background-image:url('https://lh3.googleusercontent.com/p/AF1QipNpa52lZwfGpc-vYjWbt_sYxVStYNDNx-5ruCfv=s1360-w1360-h1020-rw')"></div>
+    <div class="hero-slide" style="background-image:url('https://lh3.googleusercontent.com/p/AF1QipNcLwWZoMuYv8VM32JtMwBDZff9n5eGfLzd5ZIx=s1360-w1360-h1020-rw')"></div>
+    <div class="hero-slide" style="background-image:url('https://lh3.googleusercontent.com/p/AF1QipOvPT1cvCqXSHxylEDgdhnTuu4y5L1JMC3eJzGW=s1360-w1360-h1020-rw')"></div>
+    <div class="hero-slide" style="background-image:url('https://lh3.googleusercontent.com/p/AF1QipP7AM8MclBKREOgjVRK9OdjBBs3KoJeMMKkFx7C=s1360-w1360-h1020-rw')"></div>
+  </div>
+  <div class="hero-blueprint"></div>
+  <div class="hero-stripes"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span>Ahmedabad's Trusted Builder — Est. 2009</span>
+    </div>
+    <h1 class="hero-title">
+      <span class="line1">Building</span>
+      <span class="line2">Excellence</span>
+      <span class="line3">With Precision</span>
+    </h1>
+    <p class="hero-desc">From residential bungalows to industrial complexes — Jeel Construction delivers quality construction, renovation, and specialized civil engineering services across Gujarat.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary"><i class="fas fa-hard-hat"></i> View Our Work</a>
+      <a href="#contact" class="btn-outline"><i class="fas fa-phone"></i> Get Free Quote</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">15+</span>
+        <span class="stat-label">Years Active</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">500+</span>
+        <span class="stat-label">Projects Done</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">4.5★</span>
+        <span class="stat-label">Client Rating</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-ind">
+    <div class="scroll-line"></div>
+    <span>Scroll Down</span>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">RCC Work</span>
+    <span class="ticker-item">Brick Work</span>
+    <span class="ticker-item">Waterproofing</span>
+    <span class="ticker-item">Industrial Construction</span>
+    <span class="ticker-item">Core Cutting</span>
+    <span class="ticker-item">Slab Cutting</span>
+    <span class="ticker-item">Residential Bungalows</span>
+    <span class="ticker-item">Renovation</span>
+    <span class="ticker-item">Flooring Work</span>
+    <span class="ticker-item">Plastering</span>
+    <span class="ticker-item">Machinery Foundation</span>
+    <span class="ticker-item">Epoxy Paint</span>
+    <!-- repeat for seamless scroll -->
+    <span class="ticker-item">RCC Work</span>
+    <span class="ticker-item">Brick Work</span>
+    <span class="ticker-item">Waterproofing</span>
+    <span class="ticker-item">Industrial Construction</span>
+    <span class="ticker-item">Core Cutting</span>
+    <span class="ticker-item">Slab Cutting</span>
+    <span class="ticker-item">Residential Bungalows</span>
+    <span class="ticker-item">Renovation</span>
+    <span class="ticker-item">Flooring Work</span>
+    <span class="ticker-item">Plastering</span>
+    <span class="ticker-item">Machinery Foundation</span>
+    <span class="ticker-item">Epoxy Paint</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid fade-in">
+    <div class="about-visual">
+      <div class="corner-decor"></div>
+      <div class="corner-decor2"></div>
+      <img src="https://lh3.googleusercontent.com/p/AF1QipMcYELrRPfbtgBRCqFufc2AGpm5WD7ViB07uiR-=s1360-w1360-h1020-rw" alt="Jeel Construction Site" class="about-img-main">
+      <img src="https://lh3.googleusercontent.com/p/AF1QipMeWZzjSdLAWyqE5T8M0VYqmXqqmAW13D4mG51c=s1360-w1360-h1020-rw" alt="Construction Detail" class="about-img-accent">
+      <div class="about-badge">
+        <span class="about-badge-num">15+</span>
+        <span class="about-badge-txt">Years of<br>Trust</span>
+      </div>
+    </div>
+
+    <div class="about-text">
+      <div class="section-tag">Who We Are</div>
+      <h2>Gujarat's <span>Premier</span><br>Construction Partner</h2>
+      <p>We are <strong>JEEL CONSTRUCTION</strong>, a Paldi, Ahmedabad-based civil contractor with 15+ years of delivering residential, industrial, and institutional construction across Gujarat. We are built on trust, quality, and time-bound project management.</p>
+      <p>From private bungalows in Bodakdev to pharmaceutical factories in Santej, we have served clients across Gujarat with one philosophy — <strong>quality construction, transparent business.</strong></p>
+      <p>Our scope covers everything from initial RCC framework to final finishing — making us a true one-stop construction solution under one roof.</p>
+
+      <div class="about-features">
+        <div class="feat-item">
+          <i class="fas fa-building"></i>
+          <div>
+            <div class="feat-item-text">Residential</div>
+            <div class="feat-item-sub">Bungalows, Flats, Tenements</div>
+          </div>
+        </div>
+        <div class="feat-item">
+          <i class="fas fa-industry"></i>
+          <div>
+            <div class="feat-item-text">Industrial</div>
+            <div class="feat-item-sub">Factories, Sheds, Warehouses</div>
+          </div>
+        </div>
+        <div class="feat-item">
+          <i class="fas fa-school"></i>
+          <div>
+            <div class="feat-item-text">Institutional</div>
+            <div class="feat-item-sub">Schools, Offices, Colleges</div>
+          </div>
+        </div>
+        <div class="feat-item">
+          <i class="fas fa-tools"></i>
+          <div>
+            <div class="feat-item-text">Renovation</div>
+            <div class="feat-item-sub">Complete Retrofitting & Repair</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-inner">
+    <div class="section-header fade-in">
+      <div class="section-tag">What We Do</div>
+      <h2 class="section-title">Our <span>Services</span></h2>
+      <p class="section-subtitle">Complete civil construction and specialized services under one roof — residential to industrial, new builds to renovation.</p>
+    </div>
+
+    <div class="services-grid fade-in">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <div class="service-icon"><i class="fas fa-vector-square"></i></div>
+        <div class="service-title">RCC & Structural Work</div>
+        <div class="service-desc">Expert reinforced cement concrete work for columns, beams, slabs, and foundations. We ensure structural integrity for all building types.</div>
+        <i class="fas fa-arrow-right service-arrow"></i>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <div class="service-icon"><i class="fas fa-home"></i></div>
+        <div class="service-title">Residential Construction</div>
+        <div class="service-desc">Custom bungalows, flats, and tenements built to your vision — from foundation to final finishing, across Bodakdev, Satellite, Bopal, and all Ahmedabad areas.</div>
+        <i class="fas fa-arrow-right service-arrow"></i>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <div class="service-icon"><i class="fas fa-industry"></i></div>
+        <div class="service-title">Industrial Construction</div>
+        <div class="service-desc">Factories, sheds, warehouses, and pharmaceutical plants. We've built for Preet Pharma, Alps Chemical, Raj Polymers, and many more industry leaders.</div>
+        <i class="fas fa-arrow-right service-arrow"></i>
+      </div>
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <div class="service-icon"><i class="fas fa-tint"></i></div>
+        <div class="service-title">Waterproofing Solutions</div>
+        <div class="service-desc">Full-spectrum waterproofing: acrylic polymer-based, crystalline, coal tar epoxy, PU-based, rubberized systems for terrace, basement, and wet areas.</div>
+        <i class="fas fa-arrow-right service-arrow"></i>
+      </div>
+      <div class="service-card">
+        <div class="service-num">05</div>
+        <div class="service-icon"><i class="fas fa-cut"></i></div>
+        <div class="service-title">Core & Slab Cutting</div>
+        <div class="service-desc">Precision core cutting, slab cutting, wall cutting, beam and column cutting — professional demolition services with breaker equipment on rent.</div>
+        <i class="fas fa-arrow-right service-arrow"></i>
+      </div>
+      <div class="service-card">
+        <div class="service-num">06</div>
+        <div class="service-icon"><i class="fas fa-paint-roller"></i></div>
+        <div class="service-title">Interior Finishing</div>
+        <div class="service-desc">Plastering, flooring, tile work, interior design for living rooms, kitchens, and TV units. Complete renovation from chipping to final coat.</div>
+        <i class="fas fa-arrow-right service-arrow"></i>
+      </div>
+      <div class="service-card">
+        <div class="service-num">07</div>
+        <div class="service-icon"><i class="fas fa-cogs"></i></div>
+        <div class="service-title">Machinery Foundations</div>
+        <div class="service-desc">Industrial machinery foundation, anchor bolting, epoxy paint flooring, anti-fungal paint, and road repair services for factories and plants.</div>
+        <i class="fas fa-arrow-right service-arrow"></i>
+      </div>
+      <div class="service-card">
+        <div class="service-num">08</div>
+        <div class="service-icon"><i class="fas fa-drafting-compass"></i></div>
+        <div class="service-title">Exposed RCC & Brickwork</div>
+        <div class="service-desc">Architectural exposed RCC and exposed brickwork projects — blending structural strength with aesthetic appeal for modern construction styles.</div>
+        <i class="fas fa-arrow-right service-arrow"></i>
+      </div>
+      <div class="service-card">
+        <div class="service-num">09</div>
+        <div class="service-icon"><i class="fas fa-road"></i></div>
+        <div class="service-title">Roads & Compound Walls</div>
+        <div class="service-desc">RCC road construction, compound wall building, colony roads, and infrastructure work for residential and commercial complexes.</div>
+        <i class="fas fa-arrow-right service-arrow"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header fade-in">
+    <div class="section-tag">Our Portfolio</div>
+    <h2 class="section-title">Featured <span>Projects</span></h2>
+    <p class="section-subtitle">A showcase of our residential, industrial, and commercial construction excellence across Gujarat.</p>
+  </div>
+
+  <div class="projects-filter fade-in">
+    <button class="filter-btn active">All</button>
+    <button class="filter-btn">Residential</button>
+    <button class="filter-btn">Industrial</button>
+    <button class="filter-btn">Commercial</button>
+    <button class="filter-btn">Renovation</button>
+  </div>
+
+  <div class="projects-grid fade-in">
+    <div class="project-card">
+      <img src="https://lh3.googleusercontent.com/p/AF1QipMP-gcck-FHLpA4DE_ds63mrhJeYXe6nt9-nbEo=s1360-w1360-h1020-rw" alt="Residential Bungalow">
+      <div class="project-overlay"></div>
+      <div class="project-info">
+        <div class="project-cat">Residential</div>
+        <div class="project-name">Premium Bungalow — Bodakdev</div>
+        <div class="project-detail">Complete construction from foundation to finishing. RCC structure with exposed brickwork exterior and luxury interior.</div>
+        <a href="#gallery" class="project-link"><i class="fas fa-arrow-right"></i> View Details</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="https://lh3.googleusercontent.com/p/AF1QipNpa52lZwfGpc-vYjWbt_sYxVStYNDNx-5ruCfv=s1360-w1360-h1020-rw" alt="Industrial Plant">
+      <div class="project-overlay"></div>
+      <div class="project-info">
+        <div class="project-cat">Industrial</div>
+        <div class="project-name">Pharmaceutical Factory — Santej</div>
+        <div class="project-detail">Complete industrial construction with machinery foundation, epoxy flooring, and clean room construction for Preet Pharma.</div>
+        <a href="#gallery" class="project-link"><i class="fas fa-arrow-right"></i> View Details</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="https://lh3.googleusercontent.com/p/AF1QipNcLwWZoMuYv8VM32JtMwBDZff9n5eGfLzd5ZIx=s1360-w1360-h1020-rw" alt="Chemical Plant">
+      <div class="project-overlay"></div>
+      <div class="project-info">
+        <div class="project-cat">Industrial</div>
+        <div class="project-name">Chemical Industry — Vatva</div>
+        <div class="project-detail">Industrial shed and factory construction for Alps Chemical and Vinayak Metals — heavy-duty structural RCC work.</div>
+        <a href="#gallery" class="project-link"><i class="fas fa-arrow-right"></i> View Details</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="https://lh3.googleusercontent.com/p/AF1QipOvPT1cvCqXSHxylEDgdhnTuu4y5L1JMC3eJzGW=s1360-w1360-h1020-rw" alt="Renovation Project">
+      <div class="project-overlay"></div>
+      <div class="project-info">
+        <div class="project-cat">Renovation</div>
+        <div class="project-name">Complete Flat Renovation — Satellite</div>
+        <div class="project-detail">Full interior renovation including demolition, waterproofing, tiling, and premium finishing in Satellite, Ahmedabad.</div>
+        <a href="#gallery" class="project-link"><i class="fas fa-arrow-right"></i> View Details</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="https://lh3.googleusercontent.com/p/AF1QipP7AM8MclBKREOgjVRK9OdjBBs3KoJeMMKkFx7C=s1360-w1360-h1020-rw" alt="Interior Design">
+      <div class="project-overlay"></div>
+      <div class="project-info">
+        <div class="project-cat">Interior</div>
+        <div class="project-name">Luxury Interior Design — Paldi</div>
+        <div class="project-detail">Premium interior design and execution for living room, kitchen, and TV unit with modular furniture and custom woodwork.</div>
+        <a href="#gallery" class="project-link"><i class="fas fa-arrow-right"></i> View Details</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="https://lh3.googleusercontent.com/p/AF1QipMcYELrRPfbtgBRCqFufc2AGpm5WD7ViB07uiR-=s1360-w1360-h1020-rw" alt="Commercial Construction">
+      <div class="project-overlay"></div>
+      <div class="project-info">
+        <div class="project-cat">Commercial</div>
+        <div class="project-name">Office Complex — Gandhinagar</div>
+        <div class="project-detail">Multi-storey commercial office building with modern facade, structural engineering, and complete MEP coordination.</div>
+        <a href="#gallery" class="project-link"><i class="fas fa-arrow-right"></i> View Details</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-header fade-in">
+    <div class="section-tag">Our Work</div>
+    <h2 class="section-title">Project <span>Gallery</span></h2>
+    <p class="section-subtitle">Browse through our portfolio of completed projects across Ahmedabad and Gujarat.</p>
+  </div>
+
+  <div class="gallery-masonry fade-in" id="galleryGrid">
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://lh3.googleusercontent.com/p/AF1QipM4_-9J4DGn1EqwPH0BMYGxn22KiowjKA_GGgMD=s1360-w1360-h1020-rw" alt="Construction 1">
+      <div class="gallery-hover"><i class="fas fa-expand"></i></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://lh3.googleusercontent.com/p/AF1QipMP-gcck-FHLpA4DE_ds63mrhJeYXe6nt9-nbEo=s1360-w1360-h1020-rw" alt="Construction 2">
+      <div class="gallery-hover"><i class="fas fa-expand"></i></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://lh3.googleusercontent.com/p/AF1QipNpa52lZwfGpc-vYjWbt_sYxVStYNDNx-5ruCfv=s1360-w1360-h1020-rw" alt="Construction 3">
+      <div class="gallery-hover"><i class="fas fa-expand"></i></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://lh3.googleusercontent.com/p/AF1QipNcLwWZoMuYv8VM32JtMwBDZff9n5eGfLzd5ZIx=s1360-w1360-h1020-rw" alt="Construction 4">
+      <div class="gallery-hover"><i class="fas fa-expand"></i></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://lh3.googleusercontent.com/p/AF1QipOvPT1cvCqXSHxylEDgdhnTuu4y5L1JMC3eJzGW=s1360-w1360-h1020-rw" alt="Construction 5">
+      <div class="gallery-hover"><i class="fas fa-expand"></i></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://lh3.googleusercontent.com/p/AF1QipP7AM8MclBKREOgjVRK9OdjBBs3KoJeMMKkFx7C=s1360-w1360-h1020-rw" alt="Construction 6">
+      <div class="gallery-hover"><i class="fas fa-expand"></i></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://lh3.googleusercontent.com/p/AF1QipMcYELrRPfbtgBRCqFufc2AGpm5WD7ViB07uiR-=s1360-w1360-h1020-rw" alt="Construction 7">
+      <div class="gallery-hover"><i class="fas fa-expand"></i></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <img src="https://lh3.googleusercontent.com/p/AF1QipMeWZzjSdLAWyqE5T8M0VYqmXqqmAW13D4mG51c=s1360-w1360-h1020-rw" alt="Construction 8">
+      <div class="gallery-hover"><i class="fas fa-expand"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" onclick="closeLightbox()">✕</button>
+  <img id="lb-img" src="" alt="Project Image">
+</div>
+
+<!-- WHY US -->
+<section id="why-us">
+  <div class="section-header fade-in">
+    <div class="section-tag">Our Advantage</div>
+    <h2 class="section-title">Why Choose <span>Jeel</span></h2>
+    <p class="section-subtitle">We combine 15+ years of expertise with transparent business practices and time-bound delivery commitments.</p>
+  </div>
+
+  <div class="why-grid fade-in">
+    <div class="why-card">
+      <div class="why-icon"><i class="fas fa-clock"></i></div>
+      <div class="why-title">Time-Bound Delivery</div>
+      <div class="why-desc">PMC-driven project management ensures every project is completed on schedule. We respect your timelines and commitments.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon"><i class="fas fa-award"></i></div>
+      <div class="why-title">Quality First</div>
+      <div class="why-desc">15+ years of quality-focused construction. We use premium materials and follow strict quality checks at every stage.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon"><i class="fas fa-handshake"></i></div>
+      <div class="why-title">Transparent Business</div>
+      <div class="why-desc">Complete transparency in pricing, material usage, and progress updates. No hidden costs, no surprises — just honest construction.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon"><i class="fas fa-layer-group"></i></div>
+      <div class="why-title">One-Stop Solution</div>
+      <div class="why-desc">From structural RCC to final interior finishing — all under one roof. No need to coordinate multiple contractors.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testimonials-inner">
+    <div class="section-header fade-in">
+      <div class="section-tag">Client Voices</div>
+      <h2 class="section-title">What Our <span>Clients</span> Say</h2>
+    </div>
+
+    <div class="testimonials-track fade-in">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Jeel Construction built our bungalow in Bodakdev from scratch. Excellent quality work, finished on time, and the team was very professional. Highly recommended for anyone looking for honest builders."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">RJ</div>
+          <div>
+            <div class="author-name">Rajesh Joshi</div>
+            <div class="author-loc">Bodakdev, Ahmedabad</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"We hired Jeel for our factory construction in Vatva. Their industrial expertise was evident — machinery foundations, epoxy flooring, everything was done to spec. Zero rework."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">HP</div>
+          <div>
+            <div class="author-name">Hitesh Patel</div>
+            <div class="author-loc">Vatva Industrial Estate</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★☆</div>
+        <p class="testimonial-text">"The waterproofing work done by Jeel Construction on our terrace and basement was outstanding. No more leakage issues even after heavy rains. Very satisfied with the service."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">MS</div>
+          <div>
+            <div class="author-name">Manisha Shah</div>
+            <div class="author-loc">Satellite, Ahmedabad</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div class="cta-inner">
+    <div class="cta-text">
+      <h2>Ready to Build Your Dream?</h2>
+      <p>Contact us today for a free site visit and detailed project estimate.</p>
+    </div>
+    <a href="tel:+917383094710" class="btn-dark"><i class="fas fa-phone"></i> +91 73830 94710</a>
+  </div>
+</div>
+
+<!-- LOCATION / MAP -->
+<section id="location">
+  <div class="location-inner">
+    <div class="section-header fade-in">
+      <div class="section-tag">Find Us</div>
+      <h2 class="section-title">Our <span>Location</span></h2>
+      <p class="section-subtitle">Visit us at our Paldi office or call us for a site visit anywhere in Ahmedabad and Gujarat.</p>
+    </div>
+
+    <div class="location-grid fade-in">
+      <div class="location-info">
+        <h2>Come Visit <span>Our Office</span></h2>
+        <p>We're located in the heart of Paldi, Ahmedabad — easily accessible from all parts of the city. Our team is available 24 hours to answer your queries and plan your project.</p>
+
+        <div class="contact-items">
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+              <div class="contact-item-label">Address</div>
+              <div class="contact-item-val">7, New Setu Apartment, New Vikash Gruh Road,<br>Paldi, Ahmedabad — 380007, Gujarat</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-phone"></i>
+            <div>
+              <div class="contact-item-label">Phone</div>
+              <div class="contact-item-val">+91 73830 94710</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-val">info@jeelconstruction.com</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-clock"></i>
+            <div>
+              <div class="contact-item-label">Working Hours</div>
+              <div class="contact-item-val">Open 24 Hours — 7 Days a Week</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-container">
+        <div class="map-wrapper" id="mapWrapper">
+          <!-- Google Map of Paldi, Ahmedabad -->
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3672.0!2d72.5714!3d23.0225!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e848aba5bd449%3A0xa264a37f3a4e4b8c!2sJeel%20Construction!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin&maptype=satellite"
+            allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+
+          <!-- 3D Scene Viewer -->
+          <div id="scene-3d">
+            <canvas id="canvas3d"></canvas>
+            <button class="close-3d" onclick="close3D()">✕ Back to Map</button>
+            <div class="scene-controls">
+              <button class="ctrl-btn" id="rotL" title="Rotate Left">◀</button>
+              <button class="ctrl-btn" id="rotUp" title="Tilt Up">▲</button>
+              <button class="ctrl-btn" id="rotDown" title="Tilt Down">▼</button>
+              <button class="ctrl-btn" id="rotR" title="Rotate Right">▶</button>
+              <button class="ctrl-btn" id="zoomIn" title="Zoom In">+</button>
+              <button class="ctrl-btn" id="zoomOut" title="Zoom Out">−</button>
+            </div>
+          </div>
+
+          <button class="streetview-btn" onclick="show3D()">
+            <i class="fas fa-cube"></i> 3D View
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-header fade-in">
+      <div class="section-tag">Get In Touch</div>
+      <h2 class="section-title">Request a <span>Quote</span></h2>
+    </div>
+
+    <div class="contact-grid fade-in">
+      <div class="contact-form-wrap">
+        <h3>Tell Us About Your <span>Project</span></h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="Rajesh Patel">
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+91 98765 43210">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="you@email.com">
+        </div>
+        <div class="form-group">
+          <label>Project Type</label>
+          <select>
+            <option value="">Select a Service</option>
+            <option>Residential Construction</option>
+            <option>Industrial Construction</option>
+            <option>Renovation</option>
+            <option>Waterproofing</option>
+            <option>Core/Slab Cutting</option>
+            <option>Interior Finishing</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Project Location</label>
+          <input type="text" placeholder="Area / City">
+        </div>
+        <div class="form-group">
+          <label>Project Details</label>
+          <textarea placeholder="Describe your project — size, scope, timeline, budget..."></textarea>
+        </div>
+        <button class="submit-btn" onclick="handleSubmit(event)">
+          <i class="fas fa-paper-plane"></i> Send Inquiry
+        </button>
+      </div>
+
+      <div class="contact-side">
+        <div class="contact-card">
+          <h4>Working Hours</h4>
+          <div class="working-hours">
+            <div class="wh-row">
+              <span class="day">Monday — Friday</span>
+              <span class="time">8:00 AM – 8:00 PM</span>
+            </div>
+            <div class="wh-divider"></div>
+            <div class="wh-row">
+              <span class="day">Saturday</span>
+              <span class="time">8:00 AM – 6:00 PM</span>
+            </div>
+            <div class="wh-divider"></div>
+            <div class="wh-row">
+              <span class="day">Sunday</span>
+              <span class="time">On Call / Emergency</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <h4>Quick Contact</h4>
+          <p style="font-size:13px;color:var(--gray);margin-bottom:16px;line-height:1.7;">For urgent project inquiries or site visits, call or WhatsApp us directly.</p>
+          <a href="tel:+917383094710" class="btn-primary" style="margin-bottom:12px;display:inline-flex;font-size:13px;">
+            <i class="fas fa-phone"></i> +91 73830 94710
+          </a>
+          <br>
+          <a href="https://wa.me/917383094710" target="_blank" class="btn-outline" style="display:inline-flex;font-size:13px;margin-top:8px;">
+            <i class="fab fa-whatsapp"></i> WhatsApp Us
+          </a>
+          <div class="social-links" style="margin-top:24px;">
+            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="contact-card" style="background:linear-gradient(135deg,var(--orange),var(--orange-dark));border-color:var(--orange);">
+          <h4 style="color:var(--black);">Rated 4.5★ on JustDial</h4>
+          <p style="font-size:13px;color:rgba(0,0,0,0.7);margin-bottom:0;line-height:1.7;">19+ verified client reviews. Trusted by 500+ residential and industrial clients across Gujarat.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a href="#home" class="nav-logo" style="text-decoration:none;display:inline-flex;">
+        <div class="logo-icon">JC</div>
+        <div class="logo-text" style="margin-left:12px;">
+          <span class="logo-name" style="font-size:28px;">JEEL</span>
+          <span class="logo-sub">CONSTRUCTION</span>
+        </div>
+      </a>
+      <p>Ahmedabad's trusted civil contractor since 2009. Quality construction, transparent business, and time-bound project delivery across Gujarat.</p>
+      <div class="social-links" style="margin-top:20px;">
+        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+        <a href="https://wa.me/917383094710" class="social-link"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">RCC & Structural Work</a></li>
+        <li><a href="#services">Residential Construction</a></li>
+        <li><a href="#services">Industrial Construction</a></li>
+        <li><a href="#services">Waterproofing</a></li>
+        <li><a href="#services">Core & Slab Cutting</a></li>
+        <li><a href="#services">Interior Finishing</a></li>
+        <li><a href="#services">Machinery Foundation</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#projects">Our Projects</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#testimonials">Client Reviews</a></li>
+        <li><a href="#why-us">Why Choose Us</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">7, New Setu Apt, Paldi, Ahmedabad — 380007</a></li>
+        <li><a href="tel:+917383094710">+91 73830 94710</a></li>
+        <li><a href="mailto:info@jeelconstruction.com">info@jeelconstruction.com</a></li>
+        <li><a href="#">Open 24 Hours</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2024 Jeel Construction, Ahmedabad. All Rights Reserved.</span>
+    <span>Designed with ♥ for Gujarat's builders</span>
+  </div>
+</footer>
+
+<!-- Floating Call Button -->
+<a href="tel:+917383094710" class="float-call" title="Call Now">
+  <i class="fas fa-phone"></i>
+</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// ─── HERO SLIDESHOW ───
+let slide = 0;
+const slides = document.querySelectorAll('.hero-slide');
+setInterval(() => {
+  slides[slide].classList.remove('active');
+  slide = (slide + 1) % slides.length;
+  slides[slide].classList.add('active');
+}, 5000);
+
+// ─── NAVBAR SCROLL ───
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.style.boxShadow = window.scrollY > 80 ? '0 4px 40px rgba(0,0,0,.8)' : 'none';
+});
+
+// ─── SCROLL ANIMATIONS ───
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+// ─── LIGHTBOX ───
+function openLightbox(el) {
+  const src = el.querySelector('img').src;
+  document.getElementById('lb-img').src = src;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+}
+document.getElementById('lightbox').addEventListener('click', function(e) {
+  if(e.target === this) closeLightbox();
+});
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeLightbox(); });
+
+// ─── FILTER BUTTONS ───
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+// ─── FORM SUBMIT ───
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target;
+  btn.innerHTML = '<i class="fas fa-check"></i> Message Sent!';
+  btn.style.background = '#2ECC71';
+  setTimeout(() => {
+    btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Inquiry';
+    btn.style.background = '';
+  }, 3000);
+}
+
+// ─── 3D SCENE (Three.js Construction Site) ───
+let renderer, scene3d, camera3d, animId;
+let camAngle = 0, camTilt = 0.3, camDist = 18;
+let isRotating = false;
+let buildingGroup;
+
+function show3D() {
+  document.getElementById('scene-3d').classList.add('active');
+  if(!renderer) init3D();
+  animate3D();
+}
+
+function close3D() {
+  document.getElementById('scene-3d').classList.remove('active');
+  if(animId) cancelAnimationFrame(animId);
+}
+
+function init3D() {
+  const canvas = document.getElementById('canvas3d');
+  const wrapper = document.getElementById('mapWrapper');
+
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setSize(wrapper.offsetWidth, wrapper.offsetHeight);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.setClearColor(0x0A0A0A);
+
+  scene3d = new THREE.Scene();
+  scene3d.fog = new THREE.Fog(0x0A0A0A, 40, 80);
+
+  camera3d = new THREE.PerspectiveCamera(55, wrapper.offsetWidth / wrapper.offsetHeight, 0.1, 200);
+  updateCameraPos();
+
+  // Lighting
+  const ambient = new THREE.AmbientLight(0x334455, 0.6);
+  scene3d.add(ambient);
+
+  const sun = new THREE.DirectionalLight(0xFFEECC, 1.2);
+  sun.position.set(10, 20, 10);
+  sun.castShadow = true;
+  sun.shadow.mapSize.width = 2048;
+  sun.shadow.mapSize.height = 2048;
+  scene3d.add(sun);
+
+  const fill = new THREE.PointLight(0xE85D04, 0.8, 30);
+  fill.position.set(-5, 8, 5);
+  scene3d.add(fill);
+
+  const topLight = new THREE.SpotLight(0xFFFFFF, 0.5, 50, Math.PI/6);
+  topLight.position.set(0, 25, 0);
+  scene3d.add(topLight);
+
+  buildingGroup = new THREE.Group();
+
+  // Ground
+  const groundGeo = new THREE.PlaneGeometry(80, 80);
+  const groundMat = new THREE.MeshLambertMaterial({ color: 0x1A1A1A });
+  const ground = new THREE.Mesh(groundGeo, groundMat);
+  ground.rotation.x = -Math.PI/2;
+  ground.receiveShadow = true;
+  scene3d.add(ground);
+
+  // Grid overlay
+  const gridHelper = new THREE.GridHelper(80, 40, 0xE85D04, 0x222222);
+  gridHelper.material.opacity = 0.3;
+  gridHelper.material.transparent = true;
+  scene3d.add(gridHelper);
+
+  // Main Building
+  addBuilding(0, 0, 0, 8, 14, 10, 0x2C2C2C, 0xE85D04);
+
+  // Secondary buildings
+  addBuilding(-10, 0, -2, 5, 8, 6, 0x222222, 0xF4A020);
+  addBuilding(11, 0, 3, 6, 10, 7, 0x252525, 0xE85D04);
+  addBuilding(-6, 0, 8, 4, 6, 5, 0x1E1E1E, 0xFF7B26);
+
+  // Construction cranes
+  addCrane(12, 0, -10, 0xE85D04);
+  addCrane(-14, 0, 6, 0xF4A020);
+
+  // Road
+  const roadGeo = new THREE.BoxGeometry(6, 0.05, 80);
+  const roadMat = new THREE.MeshLambertMaterial({ color: 0x111111 });
+  const road = new THREE.Mesh(roadGeo, roadMat);
+  road.position.set(20, 0, 0);
+  scene3d.add(road);
+
+  // Road markings
+  for(let i=-35; i<35; i+=6) {
+    const markGeo = new THREE.BoxGeometry(0.3, 0.06, 2.5);
+    const markMat = new THREE.MeshLambertMaterial({ color: 0xFFFF00 });
+    const mark = new THREE.Mesh(markGeo, markMat);
+    mark.position.set(20, 0, i);
+    scene3d.add(mark);
+  }
+
+  // Street lights
+  [-15, -5, 5, 15].forEach(z => {
+    addStreetLight(24, z);
+    addStreetLight(16, z);
+  });
+
+  // Jeel logo sign
+  addSign(0, 15.5, 5.1);
+
+  // Construction elements
+  addScaffolding(10, 0, 12);
+  addMaterial(-8, 0, 12);
+
+  scene3d.add(buildingGroup);
+
+  // Controls
+  const keys = {};
+  document.getElementById('rotL').addEventListener('mousedown', ()=>keys.rotL=true);
+  document.getElementById('rotR').addEventListener('mousedown', ()=>keys.rotR=true);
+  document.getElementById('rotUp').addEventListener('mousedown', ()=>keys.rotUp=true);
+  document.getElementById('rotDown').addEventListener('mousedown', ()=>keys.rotDown=true);
+  document.getElementById('zoomIn').addEventListener('mousedown', ()=>keys.zoomIn=true);
+  document.getElementById('zoomOut').addEventListener('mousedown', ()=>keys.zoomOut=true);
+  ['rotL','rotR','rotUp','rotDown','zoomIn','zoomOut'].forEach(id => {
+    document.getElementById(id).addEventListener('mouseup', ()=>keys[id]=false);
+    document.getElementById(id).addEventListener('mouseleave', ()=>keys[id]=false);
+  });
+
+  function animate3D() {
+    animId = requestAnimationFrame(animate3D);
+    if(keys.rotL) { camAngle -= 0.03; updateCameraPos(); }
+    if(keys.rotR) { camAngle += 0.03; updateCameraPos(); }
+    if(keys.rotUp) { camTilt = Math.min(camTilt + 0.02, 1.2); updateCameraPos(); }
+    if(keys.rotDown) { camTilt = Math.max(camTilt - 0.02, 0.05); updateCameraPos(); }
+    if(keys.zoomIn) { camDist = Math.max(camDist - 0.3, 5); updateCameraPos(); }
+    if(keys.zoomOut) { camDist = Math.min(camDist + 0.3, 50); updateCameraPos(); }
+    // Auto-slow rotation
+    camAngle += 0.003;
+    updateCameraPos();
+    renderer.render(scene3d, camera3d);
+  }
+  animate3D();
+}
+
+function updateCameraPos() {
+  if(!camera3d) return;
+  camera3d.position.x = Math.sin(camAngle) * camDist * Math.cos(camTilt);
+  camera3d.position.z = Math.cos(camAngle) * camDist * Math.cos(camTilt);
+  camera3d.position.y = camDist * Math.sin(camTilt);
+  camera3d.lookAt(0, 4, 0);
+}
+
+function addBuilding(x, y, z, w, h, d, color, accentColor) {
+  // Main structure
+  const geo = new THREE.BoxGeometry(w, h, d);
+  const mat = new THREE.MeshLambertMaterial({ color });
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.position.set(x, y + h/2, z);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  scene3d.add(mesh);
+
+  // Orange accent band
+  const bandGeo = new THREE.BoxGeometry(w + 0.1, 0.5, d + 0.1);
+  const bandMat = new THREE.MeshLambertMaterial({ color: accentColor });
+  const band = new THREE.Mesh(bandGeo, bandMat);
+  band.position.set(x, y + h * 0.3, z);
+  scene3d.add(band);
+
+  // Top band
+  const topBand = new THREE.Mesh(bandGeo, bandMat);
+  topBand.position.set(x, y + h - 0.3, z);
+  scene3d.add(topBand);
+
+  // Windows
+  const floors = Math.floor(h / 2.5);
+  for(let f=0; f<floors; f++) {
+    for(let col=-1; col<=1; col++) {
+      const wGeo = new THREE.BoxGeometry(0.8, 1, 0.15);
+      const wMat = new THREE.MeshLambertMaterial({ color: 0x88CCFF, emissive: 0x224466, emissiveIntensity: 0.5 });
+      const win = new THREE.Mesh(wGeo, wMat);
+      win.position.set(x + col * (w/3.5), y + 1.5 + f * 2.5, z + d/2);
+      scene3d.add(win);
+    }
+  }
+}
+
+function addCrane(x, y, z, color) {
+  const pillarGeo = new THREE.CylinderGeometry(0.15, 0.2, 18, 6);
+  const craneMat = new THREE.MeshLambertMaterial({ color: 0x333333 });
+  const pillar = new THREE.Mesh(pillarGeo, craneMat);
+  pillar.position.set(x, y + 9, z);
+  scene3d.add(pillar);
+
+  const armGeo = new THREE.BoxGeometry(10, 0.3, 0.3);
+  const armMat = new THREE.MeshLambertMaterial({ color });
+  const arm = new THREE.Mesh(armGeo, armMat);
+  arm.position.set(x + 3, y + 18, z);
+  scene3d.add(arm);
+
+  const cableGeo = new THREE.CylinderGeometry(0.04, 0.04, 5, 4);
+  const cableMat = new THREE.MeshLambertMaterial({ color: 0x666666 });
+  const cable = new THREE.Mesh(cableGeo, cableMat);
+  cable.position.set(x + 6, y + 15.5, z);
+  scene3d.add(cable);
+}
+
+function addStreetLight(x, z) {
+  const poleGeo = new THREE.CylinderGeometry(0.08, 0.1, 5, 6);
+  const poleMat = new THREE.MeshLambertMaterial({ color: 0x555555 });
+  const pole = new THREE.Mesh(poleGeo, poleMat);
+  pole.position.set(x, 2.5, z);
+  scene3d.add(pole);
+
+  const lightGeo = new THREE.SphereGeometry(0.2, 8, 8);
+  const lightMat = new THREE.MeshBasicMaterial({ color: 0xFFEE88 });
+  const light = new THREE.Mesh(lightGeo, lightMat);
+  light.position.set(x, 5.3, z);
+  scene3d.add(light);
+}
+
+function addSign(x, y, z) {
+  const signGeo = new THREE.BoxGeometry(5, 1.5, 0.2);
+  const signMat = new THREE.MeshLambertMaterial({ color: 0xE85D04, emissive: 0x882200, emissiveIntensity: 0.5 });
+  const sign = new THREE.Mesh(signGeo, signMat);
+  sign.position.set(x, y, z);
+  scene3d.add(sign);
+}
+
+function addScaffolding(x, y, z) {
+  const mat = new THREE.MeshLambertMaterial({ color: 0xE85D04 });
+  for(let i=0; i<4; i++) {
+    for(let j=0; j<3; j++) {
+      const pGeo = new THREE.CylinderGeometry(0.05, 0.05, 3, 4);
+      const p = new THREE.Mesh(pGeo, mat);
+      p.position.set(x + i*1.2, y + 1.5 + j*3, z);
+      scene3d.add(p);
+    }
+  }
+}
+
+function addMaterial(x, y, z) {
+  // Concrete blocks
+  for(let i=0; i<3; i++) {
+    const bGeo = new THREE.BoxGeometry(1.2, 0.6, 0.8);
+    const bMat = new THREE.MeshLambertMaterial({ color: 0x888888 });
+    const b = new THREE.Mesh(bGeo, bMat);
+    b.position.set(x + i*1.4, y + 0.3, z);
+    scene3d.add(b);
+  }
+}
+</script>
+</body>
+</html>
